@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff3f7">
+  <meta name="description" content="عالم صغير مليان ورود ورسائل وألغاز وشجرة تكبر يوم بعد يوم.">
+  <title>عالمي إنتِ — مساحة صغيرة لشهد</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="petal-field" id="petalField" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <button class="brand-button" type="button" data-go="home" aria-label="العودة للرئيسية">
+      <span class="brand-mark">♥</span>
+      <span>عالمي <b>إنتِ</b></span>
+    </button>
+    <div class="topbar-actions">
+      <button class="icon-button" id="soundToggle" type="button" aria-pressed="false" aria-label="تشغيل المؤثرات الصوتية" title="المؤثرات الصوتية">
+        <span id="soundIcon" aria-hidden="true">♪</span>
+      </button>
+      <button class="text-button" type="button" data-go="home">الرئيسية</button>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- Intro -->
+    <section class="screen intro-screen is-active" id="screen-intro" data-screen="intro" aria-labelledby="introTitle">
+      <div class="intro-orbit orbit-a" aria-hidden="true"></div>
+      <div class="intro-orbit orbit-b" aria-hidden="true"></div>
+      <div class="intro-content">
+        <div class="intro-eyebrow"><span class="eyebrow-line"></span> مساحة صغيرة لشهد <span class="eyebrow-line"></span></div>
+        <div class="hero-heart" aria-hidden="true"><span>♥</span><i></i><i></i><i></i></div>
+        <p class="script-kicker">إلى أجمل حكاية</p>
+        <h1 id="introTitle">عالمي <em>إنتِ</em></h1>
+        <p class="intro-quote">مش كل العوالم إلها أبواب،<br>بعض العوالم إلها عيون بتشبه عيونك.</p>
+        <p class="intro-description">عملتلك مكان صغير، خبّيت فيه شوية من الكلام اللي بقلبي، وكل زاوية فيه إلها حكاية معك.</p>
+        <button class="primary-button intro-button" id="enterButton" type="button">
+          <span>ادخلي عالمك</span><span class="button-heart" aria-hidden="true">♥</span>
+        </button>
+        <div class="intro-footnote"><span class="tiny-sparkle">✦</span> صُنع بمحبة <span class="tiny-sparkle">✦</span></div>
+      </div>
+      <div class="intro-flower flower-left" aria-hidden="true">✿</div>
+      <div class="intro-flower flower-right" aria-hidden="true">✿</div>
+    </section>
+
+    <!-- Home hub -->
+    <section class="screen home-screen" id="screen-home" data-screen="home" aria-labelledby="homeTitle" hidden>
+      <div class="section-heading home-heading">
+        <span class="eyebrow">أهلاً في عالمك</span>
+        <h2 id="homeTitle">اختاري حكايتك <span class="heading-heart">♥</span></h2>
+        <p>ثلاث زوايا صغيرة، وكل زاوية مخبّاية فيها مفاجأة.</p>
+      </div>
+      <div class="home-grid">
+        <button class="feature-card garden-card" type="button" data-go="garden">
+          <span class="card-number">01</span>
+          <span class="feature-art garden-art" aria-hidden="true">
+            <span class="art-sun"></span><span class="art-rose rose-a">✿</span><span class="art-rose rose-b">✿</span><span class="art-rose rose-c">✿</span><span class="art-leaf leaf-a">⌁</span><span class="art-leaf leaf-b">⌁</span>
+          </span>
+          <span class="feature-copy"><strong>حديقة الورد</strong><small>كل وردة وراها حكاية</small></span>
+          <span class="card-arrow" aria-hidden="true">←</span>
+        </button>
+        <button class="feature-card key-card" type="button" data-go="quiz">
+          <span class="card-number">02</span>
+          <span class="feature-art key-art" aria-hidden="true"><span class="key-glow"></span><span class="big-key">⚿</span><span class="key-heart">♥</span><span class="key-spark spark-a">✦</span><span class="key-spark spark-b">✧</span></span>
+          <span class="feature-copy"><strong>مفتاح قلبي</strong><small>خمسة ألغاز ومفاجأة</small></span>
+          <span class="card-arrow" aria-hidden="true">←</span>
+        </button>
+        <button class="feature-card tree-card" type="button" data-go="tree">
+          <span class="card-number">03</span>
+          <span class="feature-art tree-art" aria-hidden="true"><span class="mini-trunk"></span><span class="mini-canopy canopy-a"></span><span class="mini-canopy canopy-b"></span><span class="mini-canopy canopy-c"></span><span class="mini-blossom blossom-a">✿</span><span class="mini-blossom blossom-b">✿</span></span>
+          <span class="feature-copy"><strong>شجرتنا الصغيرة</strong><small>عشرة أيام من الاهتمام</small></span>
+          <span class="card-arrow" aria-hidden="true">←</span>
+        </button>
+      </div>
+      <div class="home-signoff"><span>✧</span> خذي وقتك، كل شيء هون إلك <span>✧</span></div>
+    </section>
+
+    <!-- Rose garden -->
+    <section class="screen inner-screen garden-screen" id="screen-garden" data-screen="garden" aria-labelledby="gardenTitle" hidden>
+      <button class="back-button" type="button" data-go="home"><span aria-hidden="true">→</span> رجوع للعالم</button>
+      <div class="section-heading">
+        <span class="eyebrow">زاوية الورد</span>
+        <h2 id="gardenTitle">حديقة <em>الورد</em></h2>
+        <p>كل وردة هون إلها حكاية، وكل حكاية فيها كلمة كان نفسي توصلك.</p>
+      </div>
+      <div class="garden-banner">
+        <div class="garden-banner-copy"><span class="banner-mark">✿</span><strong>اختاري وردة وافتحي رسالتها</strong><small>عشر ورود، وعشر كلمات من القلب.</small></div>
+        <div class="garden-counter"><strong id="roseCount">0</strong><span>من 10 ورود</span></div>
+      </div>
+      <div class="rose-grid" id="roseGrid" aria-label="ورود الرسائل"></div>
+      <div class="soft-note"><span>♥</span> لسه في ورود كثيرة بالدنيا، بس إنتِ الوردة اللي ما بدي أستبدلها بأي وردة.</div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="screen inner-screen quiz-screen" id="screen-quiz" data-screen="quiz" aria-labelledby="quizTitle" hidden>
+      <button class="back-button" type="button" data-go="home"><span aria-hidden="true">→</span> رجوع للعالم</button>
+      <div class="section-heading">
+        <span class="eyebrow">تحدّي صغير</span>
+        <h2 id="quizTitle">مفتاح <em>قلبي</em></h2>
+        <p>سمعت إنك شاطرة بحل الألغاز، بس هالمرة عندك مهمة مختلفة.</p>
+      </div>
+      <div class="quiz-shell" id="quizShell">
+        <div class="quiz-topline"><span class="quiz-label">رحلة المفتاح</span><span class="quiz-progress-text" id="quizProgressText">اللغز 1 من 5</span></div>
+        <div class="quiz-progress-track" aria-label="تقدم اللعبة"><span id="quizProgressBar"></span></div>
+        <div class="key-path" id="keyPath" aria-label="مفاتيح المراحل">
+          <span class="path-key is-current">✦</span><span class="path-dot"></span><span class="path-key">✦</span><span class="path-dot"></span><span class="path-key">✦</span><span class="path-dot"></span><span class="path-key">✦</span><span class="path-dot"></span><span class="path-key">♥</span>
+        </div>
+        <div class="quiz-question-wrap" id="quizQuestionWrap">
+          <div class="question-kicker" id="questionKicker">المرحلة الأولى · سر الحب</div>
+          <h3 class="quiz-question" id="quizQuestion"></h3>
+          <div class="answer-grid" id="answerGrid"></div>
+          <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite">اختاري الإجابة اللي بتحسيها صح.</p>
+        </div>
+        <div class="chest-finale" id="chestFinale" hidden>
+          <div class="chest-scene" aria-hidden="true"><div class="chest-rays"></div><div class="treasure-chest"><div class="chest-lid"></div><div class="chest-body"><span>♥</span></div><div class="chest-lock">✦</div></div><span class="chest-spark chest-spark-one">✧</span><span class="chest-spark chest-spark-two">✦</span></div>
+          <span class="eyebrow">وصلتي للمفتاح</span>
+          <h3>كل المفاتيح صارت بإيدك</h3>
+          <p>بس في سر صغير مخبّى جوّا هالصندوق...</p>
+          <button class="primary-button" id="openChestButton" type="button">افتحي الصندوق <span>♥</span></button>
+        </div>
+      </div>
+      <button class="quiet-reset" id="resetQuizButton" type="button">إعادة اللعبة من البداية</button>
+    </section>
+
+    <!-- Tree -->
+    <section class="screen inner-screen tree-screen" id="screen-tree" data-screen="tree" aria-labelledby="treeTitle" hidden>
+      <button class="back-button" type="button" data-go="home"><span aria-hidden="true">→</span> رجوع للعالم</button>
+      <div class="section-heading">
+        <span class="eyebrow">حكاية بتنمو يوم بعد يوم</span>
+        <h2 id="treeTitle">شجرتنا <em>الصغيرة</em></h2>
+        <p>كل شيء جميل بده وقت واهتمام. خلينا نشوف شو ممكن تصير شجرتنا خلال عشرة أيام.</p>
+      </div>
+      <div class="tree-panel">
+        <div class="tree-panel-top"><div><span class="tree-status-label">مرحلة النمو</span><strong id="treeStageTitle">بداية الحكاية</strong></div><div class="tree-day-badge"><strong id="treeDayCount">0</strong><span>/ 10</span></div></div>
+        <div class="tree-progress-track"><span id="treeProgressBar"></span></div>
+        <div class="tree-scene" id="treeScene" aria-label="رسم توضيحي لشجرة تنمو مع السقاية"></div>
+        <div class="tree-message" id="treeMessage" role="status" aria-live="polite">كل حكاية جميلة إلها بداية، وهاي بدايتنا.</div>
+        <div class="tree-action-row"><button class="primary-button water-button" id="waterButton" type="button"><span class="water-drop">♧</span> اسقي شجرتنا</button><span class="water-timer" id="waterTimer">السقاية الأولى بانتظارك</span></div>
+        <div class="tree-footer-note"><span>✦</span> عشر سقايات، وكل مرة بتقربنا من شكلها النهائي <span>✦</span></div>
+      </div>
+      <div class="tree-privacy-note"><span aria-hidden="true">⌂</span> تقدم الشجرة محفوظ على هذا الجهاز فقط.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"><span>عالمي إنتِ</span><span class="footer-heart">♥</span><span>تفاصيل صغيرة من القلب</span></footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="message-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage">
+      <button class="modal-close" id="modalClose" type="button" aria-label="إغلاق">×</button>
+      <div class="modal-decoration" id="modalDecoration" aria-hidden="true">✿</div>
+      <span class="eyebrow" id="modalEyebrow">رسالة من القلب</span>
+      <h2 id="modalTitle">إلك وحدك</h2>
+      <p id="modalMessage"></p>
+      <button class="modal-okay" id="modalOkay" type="button">وصلتني ♥</button>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
